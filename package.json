@@ -1,0 +1,11 @@
+{
+  "name": "breakwater-online",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {"node":"24.x"},
+  "dependencies": {
+    "ioredis": "6.2.0",
+    "ws": "8.23.4"
+  }
+}

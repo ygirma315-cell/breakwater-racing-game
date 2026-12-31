@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0c111a">
+<meta name="description" content="Race four rivals through Porto Lume. Dodge standing water, blast through the spray and take two shortcuts on a three-lap coastal street circuit.">
+<title>Breakwater • Porto Lume • High Tide</title>
+<link rel="preload" as="script" href="assets/game.7192f690071e2fcd.js" fetchpriority="high"><link rel="preload" as="image" href="assets/perf-sky.f6fff10c4c8352dc.webp"><link rel="preload" as="image" href="assets/perf-light.e440d50556dd74d7.webp"><link rel="preload" as="image" href="assets/perf-asphalt.387555e1e4b0b809.webp"><link rel="preload" as="image" href="assets/perf-normal.403ea13b3cd9567f.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1119'/%3E%3Cpath d='M8 6H14L7 26H1ZM16 6H22L15 26H9Z' fill='%23d8ff31'/%3E%3Cpath d='M24 6H30L23 26H17Z' fill='white'/%3E%3C/svg%3E">
+<style>@font-face{font-family:"Barlow";font-weight:500;font-style:normal;src:url("assets/barlow-latin-500-normal.2bb52fb4fc06f72b.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:700;font-style:normal;src:url("assets/barlow-latin-700-normal.988f33884418f5bf.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:900;font-style:normal;src:url("assets/barlow-latin-900-normal.e4bc20496b9f42c7.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;src:url("assets/barlow-condensed-latin-700-normal.7b0a1a64379e0903.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:900;font-style:normal;src:url("assets/barlow-condensed-latin-900-normal.7f43a5241d62e249.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:900;font-style:italic;src:url("assets/barlow-condensed-latin-900-italic.69027d6f977c8c83.woff2") format("woff2");font-display:swap}</style>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font-size:clamp(10px,min(1.19vw,2.056vh),28px);color-scheme:dark;--body:"Barlow",Arial,sans-serif;--display:"Barlow Condensed",Impact,sans-serif;--paper:#fbfcf5;--lime:#d8ff32;--black:#0c1119;--aqua:#43eed5;--red:#ff5030;--pad:4.05vw;--base:max(6.45vh,1.4rem)}
+html,body,#game{width:100%;height:100%;margin:0;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none;background:var(--black);touch-action:none}
+body{font:700 1rem var(--body);color:var(--paper);text-transform:uppercase;font-variant-numeric:tabular-nums}
+#game{position:relative;isolation:isolate}
+canvas{display:block}
+#world,#lens,#shade,#boost,#flash,#hud,#gate,#top,#garage,#result,#boot,#modal{position:absolute;inset:0}
+#world{width:100%;height:100%;background:#101820}
+#game[data-phase=garage] #world{cursor:grab}
+#game[data-phase=garage] #world:active{cursor:grabbing}
+#lens,#shade,#boost,#flash,section,#top{pointer-events:none}
+button,input{pointer-events:auto;color:inherit;cursor:pointer;outline:0;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;background:none;border:0;font:inherit;text-transform:inherit;letter-spacing:inherit}
+button:focus-visible{outline:.16rem solid var(--lime);outline-offset:.29rem}
+button:disabled{pointer-events:none;opacity:.53}
+input:focus-visible{outline:.12rem solid var(--lime)}
+i{display:inline-flex;vertical-align:middle;justify-content:center;align-items:center;width:1.25em;height:1.25em;flex-shrink:0;pointer-events:none}
+i svg{display:block;width:100%;height:100%;overflow:visible}
+h1,h2,p{margin:0}h1,h2{font:italic 900 6rem/.85 var(--display);letter-spacing:-.028em}
+kbd{font:700 .784rem/1 var(--body);display:inline-flex;align-items:center;justify-content:center;letter-spacing:.024em;min-width:1.6rem;height:1.56rem;padding:0 .33rem;border:1px solid currentColor;border-radius:.22rem;white-space:nowrap;vertical-align:middle}
+.faded{color:#afb9c8}
+[hidden]{display:none!important}
+#lens{background:radial-gradient(ellipse farthest-side at 49% 44%,transparent 56%,rgba(20,18,32,.17) 105%)}
+#flash{background:radial-gradient(ellipse at 50% 48%,transparent 41%,#ff4b24);opacity:0}
+#boost{background:radial-gradient(ellipse at center,transparent 60%,#6aeaff85),repeating-conic-gradient(from 0deg at 50% 45%,#d7f6ff77 0deg,transparent .23deg,transparent 7.53deg,#fff7 7.58deg,transparent 7.7deg,transparent 19.3deg);mask-image:radial-gradient(ellipse closest-side,transparent 64%,rgba(0,0,0,.3) 96%,#000 151%);opacity:0;transition:opacity .21s}
+#game.boost #boost{opacity:.67;animation:speed .177s infinite steps(3)}
+@keyframes speed{0%{transform:scale(1.08)}100%{transform:scale(1.18) rotate(1.85deg)}}
+#shade{background:linear-gradient(90deg,#060b15e0 0%,#050b17ad 15%,#0a112043 36%,transparent 60%),linear-gradient(0deg,#07101de0,transparent 31%),linear-gradient(180deg,#151d27a8,transparent 23%)}
+#game[data-phase=garage] #shade{background:linear-gradient(90deg,#050917ed,#070d18af 16%,transparent 43%),linear-gradient(0deg,#060c15ee,transparent 27%),linear-gradient(180deg,#050c14c7,transparent 17%)}
+#game[data-phase=race] #shade{background:linear-gradient(180deg,#07121e53,transparent 19%),linear-gradient(0deg,#03101b3d,transparent 18%)}
+#game[data-phase=finish] #shade{background:linear-gradient(90deg,#050b15f9,#050b15e8 29%,#0b142192 51%,transparent 77%),linear-gradient(0deg,#050b15a9,transparent 16%)}
+#top,#gate,#garage,#result,#hud,#unhide{display:none}
+#game[data-phase=grid] :is(#gate,#top),#game[data-phase=garage] #garage,#game[data-phase=finish] #result,#game[data-phase=race] #hud{display:block}
+#game:not([data-phase=boot]) #boot{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .53s,visibility 0s .54s}
+#game[data-phase=grid] #top,#bay-top{position:absolute;inset:max(4.6vh,env(safe-area-inset-top)) var(--pad) auto;display:flex;align-items:center;justify-content:space-between}
+.logo,.triple,.eyebrow,.race-data,.race-data span,.race-data button,.actions,#launch,#quick-pick,#garage-tools,.result-actions{display:flex;align-items:center}
+.logo{font:italic 900 2.04rem/.91 var(--display);letter-spacing:-.013em;transform:skew(-4deg);gap:.255em}
+.triple{position:relative;height:.752em;width:.183em;background:var(--lime);margin:0 .573em 0 .106em;transform:skew(-14deg);box-shadow:.25em 0 var(--lime),.5em 0 currentColor}
+.actions{gap:.72rem}
+.icon-btn,.arrow{width:2.84rem;height:2.84rem;font-size:1.108rem;transition:background .156s,color .156s}
+.icon-btn{background:#0a111b9e;border:1px solid #fff2;backdrop-filter:blur(.55rem);border-radius:50%}
+.icon-btn i{width:1.278rem;height:1.278rem}
+.eyebrow{font-size:.89rem;line-height:1.15;letter-spacing:.191em;font-weight:700;color:var(--lime);gap:.679rem}
+#course-title{position:absolute;left:var(--pad);bottom:calc(var(--base) + 6.263rem);animation:reveal .51s both}
+.race-type{font-size:.839rem;letter-spacing:.212em}
+.race-type>b{width:2rem;height:.232rem;background:currentColor;transform:skew(-20deg)}
+#course-title h1{font-size:clamp(4.5rem,min(7.19vw,12.9vh),7rem);margin:.746rem 0 1.417rem -.081em;text-shadow:0 .132rem 1.99rem #0002;white-space:nowrap}
+.race-data{gap:1rem;font-size:1rem;font-weight:700;letter-spacing:.046em;color:#ebf0f6}
+.race-data span,.race-data button{gap:.478rem;white-space:nowrap}
+.race-data span:after{content:"";height:.94rem;width:1px;background:#c2cbd370;margin-left:.472rem;transform:skew(-14deg)}
+.race-data button{padding:.37rem .21rem .37rem 0;margin:-.37rem 0;transition:color .16s}
+.race-data button b{font-weight:700}
+.race-data button i:last-child{width:.904rem;height:.904rem;color:var(--lime)}
+#launch,.result-actions{position:absolute;left:var(--pad);bottom:var(--base);gap:1.095rem;animation:reveal .54s .038s both}
+.btn{position:relative;isolation:isolate;justify-content:center;gap:1rem;height:3.85rem;padding:0 2.11rem;font-size:1.425rem;font-weight:900;letter-spacing:.012em;white-space:nowrap;color:var(--paper);font-family:var(--display);transition:transform .14s,color .14s}
+.btn::before{content:"";position:absolute;inset:0;background:#1e2835dd;transform:skew(-12deg);z-index:-1;transition:background .171s,box-shadow .171s}
+.btn.ghost::before{background:#10172180;box-shadow:inset 0 0 0 1px #ffffff77}
+.btn.primary{color:#0b121c}
+.btn.primary::before{background:var(--lime);box-shadow:0 .1rem 1.25rem #cbff130c}
+.btn i{width:1.236rem;height:1.236rem}
+.btn kbd{margin-left:-.42rem}
+.btn:active,.arrow:active{transform:scale(.969)}
+#quick-pick{position:absolute;right:calc(var(--pad) - .44rem);bottom:var(--base);gap:.71rem;height:3.85rem;text-shadow:0 .17rem .97rem #000b}
+.arrow i{width:1.5rem;height:1.5rem;filter:drop-shadow(0 .09rem .67rem #0007)}
+.car-identity{gap:.73rem;font:italic 900 1.62rem/1 var(--display);text-shadow:inherit;white-space:nowrap}
+.car-identity em{font-size:1.156rem;background:var(--car,#fa412c);color:var(--number,#101620);padding:.256rem .525rem;line-height:1;clip-path:polygon(.325rem 0,100% 0,calc(100% - .325rem) 100%,0 100%)}
+@media(hover:hover){
+  .icon-btn:hover,.btn:not(.primary):hover{color:var(--black)}
+  .icon-btn:hover,.btn:hover::before{background:var(--paper)}
+  .arrow:hover,.race-data button:hover,.car-identity:hover,.text-btn:hover,.back:hover,.row:not(label):hover{color:var(--lime)}
+  .btn:hover{transform:translateY(-.116rem)}
+}
+@keyframes reveal{from{opacity:0;transform:translateY(.86rem)}to{opacity:1;transform:none}}
+#bay-top .back{gap:.5rem;font:italic 900 2rem/1 var(--display);margin-left:-.4rem}
+#bay-top .back i{width:1.56rem;height:1.56rem}
+#garage-tools{gap:1.65rem}
+.text-btn{font-size:.964rem;letter-spacing:.07em;gap:.515rem}
+.text-btn i{width:1.486rem;height:1.486rem}
+#technical{position:absolute;left:var(--pad);top:44.6%;transform:translateY(-50%);width:18.06rem}
+#model-index{font-size:1.09rem}
+#technical h2{font-size:4.52rem;margin:.615rem 0 .866rem -.036em;white-space:nowrap}
+#model-name b{font-weight:900;color:var(--car)}
+#model-detail{font-size:1.017rem;letter-spacing:.077em;color:#cbd4db}
+#metrics{display:grid;gap:1.387rem;margin:2.46rem 0 1.76rem}
+.metric>div{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.498rem;font-size:.918rem;letter-spacing:.082em}
+.metric b{font-size:1.045rem;letter-spacing:.015em;font-weight:700}
+.metric>span,.metric>span>b{display:block;height:.304rem;background:#ffffff35;transform:skew(-12deg)}
+.metric>span>b{background:var(--lime);transform:none;transition:width .397s}
+#data-points{display:flex;gap:2.15rem}
+#data-points>div{display:flex;align-items:baseline;font-size:.812rem;color:#a7b6c7;gap:.39rem}
+#data-points b{font:italic 900 2.195rem/1 var(--display);color:var(--paper)}
+#inspect-prompt{position:absolute;bottom:calc(var(--base) + 6.339rem);left:60%;transform:translateX(-50%);display:flex;align-items:center;color:#e7ebf1;font-size:.773rem;letter-spacing:.095em;white-space:nowrap;text-shadow:0 .195rem .598rem #000}
+#inspect-prompt i{font-size:1.14rem;margin-right:.62rem}
+#car-tray{position:absolute;left:calc(var(--pad) - .61rem);right:var(--pad);bottom:var(--base);display:flex;align-items:center;gap:.72rem}
+#car-tray .btn{margin-left:auto;min-width:13.24rem}
+#choices{display:flex;align-items:center;gap:.704rem}
+.choice{height:3.849rem;padding:.12rem 1rem;min-width:8.476rem;isolation:isolate;position:relative;white-space:nowrap;gap:.512rem;font:italic 900 1.194rem var(--display);transition:color .112s}
+.choice:before{content:"";position:absolute;inset:0;background:#111b26bf;transform:skew(-12deg);z-index:-1;border:1px solid #ffffff35}
+.choice.selected:before{background:var(--paper);border-color:var(--paper)}
+.choice.selected{color:var(--black)}
+.choice i{width:.62rem;height:1.24rem;background:var(--tint);transform:skew(-12deg);box-shadow:inset 0 0 0 1px #0001}
+.choice:hover:before{border-color:var(--lime)}
+#game.photo #garage>:not(#unhide),#game.photo #shade{display:none}
+#game.photo #unhide{display:flex;position:absolute;left:var(--pad);top:var(--base);opacity:.58}
+#game.photo #unhide:hover{opacity:1}
+
+#hud{--mx:3.1vw;--my:4.53vh;text-shadow:0 .09rem .56rem #05112088}
+#status,#timing,#instruments,#navigation,#wrong,#banner,#bonus{position:absolute}
+#status{top:var(--my);left:var(--mx)}
+#timing{top:var(--my);right:var(--mx);text-align:right}
+#position,#lap-label{display:flex;align-items:baseline;font:italic 900 2.12rem/1 var(--display);gap:.51rem;position:relative;isolation:isolate;text-shadow:0 .108rem .536rem #00122177}
+#position b,#lap-label strong{font-size:3.35rem;font-weight:900;line-height:.95}
+#position:before,#lap-label:before{position:absolute;inset:-.33rem -1.48rem -.342rem -.768rem;background:linear-gradient(90deg,#09111ee6,#09111eaa 63%,transparent);content:"";transform:skew(-12deg);z-index:-1;border-left:.261rem solid var(--lime)}
+#position{padding-left:.28rem;min-width:6.94rem}
+#position span,#lap-label b{opacity:.8;font-size:1.63rem;word-spacing:-.063em;align-self:flex-end;margin-bottom:.231rem}
+#position b{min-width:1.45rem;text-align:center}
+#racers{position:relative;margin-top:1.031rem;margin-left:-.67rem;font-size:.855rem;letter-spacing:.038em}
+.driver{display:flex;position:absolute;top:0;left:0;align-items:center;width:9.787rem;background:linear-gradient(90deg,#071016ce,#0b1422a8 68%,transparent);height:1.578rem;transition:transform .206s ease-out;padding-right:.7rem;gap:.534rem}
+.driver em{width:1.039rem;text-align:right;font:italic 900 1rem var(--display)}
+.driver i{width:.204rem;height:.823rem;background:var(--tint);transform:skew(-11deg)}
+.driver.me{background:var(--lime);color:var(--black);font-weight:900;text-shadow:none;clip-path:polygon(.283rem 0,100% 0,calc(100% - .283rem) 100%,0 100%)}
+.driver.me i{background:#0b111a}
+.driver small{font-size:.661rem;margin-left:auto;letter-spacing:0;font-weight:700}
+#lap-label{justify-content:end;padding-right:.21rem;padding-left:2.287rem}
+#lap-label:before{background:linear-gradient(-90deg,#09111ee6,#09111ea3 69%,transparent);border-left:0;inset:-.33rem -.54rem -.342rem -.53rem}
+#lap-label span{font-size:1.34rem;letter-spacing:.055em;margin-right:.33rem;color:var(--lime)}
+#lap-label b{font-weight:900}
+#pause-btn{position:absolute;top:.113rem;right:calc(100% + .91rem);font-size:.88rem;width:2.35rem;height:2.35rem}
+#pause-btn i{width:1rem;height:1rem}
+.clock{font-size:1.49rem;font-weight:900;letter-spacing:.019em;margin-top:.795rem;line-height:1.14;background:linear-gradient(-90deg,#050e1ea1,transparent);padding:.12rem .54rem .26rem 1.115rem;margin-right:-.42rem}
+#best-line{font-size:.8rem;letter-spacing:.071em;color:var(--lime);margin-top:0;font-weight:700}
+#best-line span{color:#fff;font-size:.967rem;letter-spacing:.036em}
+#navigation{bottom:3.91vh;left:calc(var(--mx) - .6rem);text-align:center}
+#map{width:12.81rem;height:12.81rem;border-radius:50%;box-shadow:0 .141rem .49rem -.14rem #0a101c58}
+#location{display:flex;align-items:center;justify-content:center;gap:.36rem;margin-top:.37rem;letter-spacing:.107em;font-size:.835rem;white-space:nowrap}
+#location i{color:var(--lime)}
+#instruments{bottom:1.643vh;right:calc(var(--mx) - .88rem);width:15.9rem;height:15.6rem;text-shadow:0 .142rem .56rem #03081199}
+#dial{width:100%;height:100%}
+#unit,#gear,#speed,#bottle,#boost-label{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#gear{top:16.8%;background:var(--paper);color:var(--black);font:italic 900 1.53rem/1.18 var(--display);width:2.137rem;text-align:center;clip-path:polygon(.37rem 0,100% 0,calc(100% - .37rem) 100%,0 100%);text-shadow:none}
+#gear.rev{background:var(--red);color:var(--paper)}
+#speed{top:29.6%;font:italic 900 5.79rem/.91 var(--display);letter-spacing:-.035em;padding-right:.28rem}
+#unit{top:65.89%;letter-spacing:.169em;color:#fff;font-size:.811rem}
+#bottle{display:flex;gap:.39rem;align-items:center;top:78.7%;width:64.6%;color:var(--lime);left:47.8%;text-shadow:0 .12rem .176rem #090c1777}
+#bottle i{font-size:1.08rem}
+#bottle>div{width:100%;height:.524rem;background:#c1c6d153;transform:skew(-16deg);mask-image:repeating-linear-gradient(90deg,#000 0 23.65%,transparent 23.65% 25%)}
+#nitrous{display:block;height:100%;transform-origin:left;background:currentColor}
+#game.boost #bottle{color:var(--aqua)}
+#boost-label{top:89.07%;font-size:.737rem;letter-spacing:.087em;display:flex;align-items:center;gap:.323rem}
+#boost-label kbd{height:1.16rem;font-size:.62rem;border-color:#ffffffb3}
+#wrong{top:5.1vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.88rem;background:linear-gradient(90deg,#0a121dea,#0b121ace 78%,#0b121a00);padding-right:1.83rem}
+#wrong{min-height:3.62rem;font:italic 900 1.74rem var(--display);padding-left:1.1rem;border-left:.324rem solid var(--red)}
+#wrong i{color:var(--red)}
+#wrong button{font:700 .864rem var(--body)}
+#bonus,#banner{left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}
+#banner{top:18.991%;animation:toastIn .24s both}
+#banner b{display:block;font:italic 900 3.127rem/.98 var(--display);letter-spacing:-.014em;text-shadow:0 .15rem .89rem #0a121e88}
+#banner small{display:inline-block;margin-top:.51rem;background:#111923e3;color:var(--lime);font-size:.89rem;letter-spacing:.096em;padding:.387rem .815rem;clip-path:polygon(.34rem 0,100% 0,calc(100% - .34rem) 100%,0 100%)}
+#bonus{bottom:4.95vh;font:italic 900 1.415rem/1.13 var(--display);letter-spacing:.043em;color:var(--lime);text-shadow:0 .12rem .56rem #040a14}
+#touch{display:none}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-.71rem)}to{opacity:1;transform:translate(-50%,0)}}
+
+#modal{pointer-events:auto;z-index:4;background:linear-gradient(90deg,#090e18f7 0%,#0b111cde 34%,#0c132370 86%);backdrop-filter:blur(.64rem);display:flex;align-items:center}
+#panel{margin-left:calc(var(--pad) + .27rem);width:min(27.56rem,90vw);max-height:98%;padding:1.3rem .534rem 1.74rem;overflow-y:auto;scrollbar-width:none;animation:reveal .26s both;touch-action:pan-y}
+#panel .eyebrow{color:var(--paper);letter-spacing:.137em}
+#panel .eyebrow .triple{font-size:1.24rem}
+.panel-heading{display:flex;align-items:center;justify-content:space-between}
+#panel h2{font-size:4.45rem;letter-spacing:-.027em;margin:1.577rem 0 1.939rem -.049em}
+.menu{display:grid;gap:.58rem;margin-top:2.699rem}
+.menu .btn,.menu .btn.primary{justify-content:flex-start;padding-left:1.74rem}
+.menu .btn i{width:1.446rem;height:1.446rem}
+.menu .btn.primary i{margin-left:auto}
+#pause-info{font-size:1rem;margin-top:-.786rem;color:#d0dae1;letter-spacing:.053em}
+#settings-rows,#bindings{border-top:1px solid #ffffff36;margin-bottom:1.81rem}
+.row{width:100%;display:flex;align-items:center;gap:.91rem;font-size:.953rem;min-height:3.181rem;letter-spacing:.043em;border-bottom:1px solid #ffffff2a}
+.row b{font-weight:700;margin-left:auto;color:var(--lime)}
+.row i{width:1rem;height:1rem}
+.row input{margin-left:auto;width:11.25rem;accent-color:var(--lime);height:1.589rem}
+.row input+b{margin:0;text-align:right;min-width:2.44rem}
+#difficulty-hint,#control-note{font-size:.954rem;line-height:1.38;text-transform:none;font-weight:500;letter-spacing:.014em;color:#b6c5d1}
+#difficulty-hint{margin:-.42rem 0 .76rem;font-size:.88rem}
+#difficulty-option{border:0}
+#difficulty-option:disabled+#difficulty-hint{color:#b6c5d194}
+#difficulty-hint+button{border-top:1px solid #ffffff2a}
+#control-note{margin:-.3rem 0 1.643rem}
+#bindings>div{display:flex;align-items:center;justify-content:space-between;gap:.776rem;min-height:2.258rem;border-bottom:1px solid #ffffff21;letter-spacing:.027em;font-size:.868rem}
+#bindings kbd{margin-left:.372rem;height:1.423rem}
+#bindings b{color:var(--lime)}
+#control-note b{font-weight:700;color:var(--aqua)}
+#toast{position:absolute;z-index:6;top:7.11vh;left:50%;transform:translateX(-50%);background:#09111ce6;color:var(--paper);padding:.762rem 1.165rem;letter-spacing:.086em;font-size:.814rem;pointer-events:none;text-align:center;animation:toastIn .227s both;border-left:.23rem solid var(--lime)}
+#game[data-phase=race] #toast{top:auto;bottom:8.7vh}
+#result-meta{position:absolute;top:var(--base);left:var(--pad);width:min(33rem,49vw);animation:reveal .387s both}
+#result-meta .eyebrow{font-size:.85rem;gap:.876rem}
+#final-mode{border-left:1px solid #abb2be99;color:#d9dce2;padding-left:.8rem}
+#result-title{font-size:5.016rem;margin:1.066rem 0 .737rem -.036em}
+#final-total{display:flex;align-items:center;gap:1.2rem}
+#final-time{font:italic 900 2.112rem/1 var(--display);letter-spacing:.04em;color:var(--lime)}
+#record{font-size:.766rem;letter-spacing:.075em;color:#0b111c;padding:.243rem .52rem;background:var(--lime)}
+#classification{margin-top:1.676rem}
+#classification>div{display:grid;grid-template-columns:2.139rem .31rem 1fr 1.282fr auto;gap:.72rem;align-items:center;height:2.339rem;padding:0 1.061rem 0 .176rem;letter-spacing:.042em;font-size:.917rem;border-bottom:1px solid #ffffff1e}
+#classification em{font:italic 900 1.39rem/1 var(--display);text-align:center}
+#classification i{height:.96rem;width:.26rem;transform:skew(-11deg);background:var(--tint)}
+#classification .me{background:var(--lime);color:var(--black)}
+#classification .me i{background:#080e17}
+#classification small{font-size:.838rem;opacity:.82}
+#splits{margin-top:1.195rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.81rem}
+#splits>div{border-top:.133rem solid #d6e6f67d;padding-top:.377rem;font-size:.783rem;letter-spacing:.066em}
+#splits b{display:block;font:italic 900 1.512rem var(--display);letter-spacing:.028em}
+#splits .fast{color:var(--lime);border-color:var(--lime)}
+#final-stats{margin-top:1.144rem;font-size:.823rem;color:#cfdae6;letter-spacing:.064em}
+#boot{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 45% 76%,#172638,#0b111b 66%);z-index:9}
+#boot .logo{font-size:4.535rem;animation:reveal .329s both}
+#load-line,#loading{width:min(26rem,82vw)}
+#load-line{height:.224rem;transform:skew(-16deg);background:#ffffff29;margin-top:2.628rem}
+#load-fill{display:block;background:var(--lime);height:100%;width:100%;transform-origin:left;transform:scaleX(.008);transition:transform .24s}
+#loading{display:flex;justify-content:space-between;color:#adbac9;margin-top:.813rem;letter-spacing:.132em;font-size:.8rem}
+#percent{color:var(--lime)}
+#boot-error{max-width:min(90vw,30rem);font-size:.93rem;font-weight:500;text-transform:none;line-height:1.5;margin-top:1.74rem}
+#boot-error button{display:block;text-transform:uppercase;color:var(--lime);margin:1rem auto;font-weight:700}
+@media(min-aspect-ratio:21/9){:root{--pad:6.4vw}}
+@media(max-aspect-ratio:7/5){
+ #game[data-phase=grid] #shade{background:linear-gradient(0deg,#050c18ee,transparent 38%),linear-gradient(90deg,#070c17af,transparent 54%),linear-gradient(180deg,#090e1777,transparent 20%)}
+ #course-title h1{font-size:5.41rem}
+ #technical{width:16.22rem}
+ #model-name{font-size:3.48rem!important}
+ .choice{min-width:7.584rem}
+ #result-meta{width:37.883rem;max-width:75vw}
+ #game[data-phase=finish] #shade{background:linear-gradient(90deg,#050b15f9,#050b15d2 46%,transparent 100%)}
+}
+@media(max-height:470px) and (orientation:landscape){
+ :root{font-size:clamp(7.61px,2.21vh,10px);--base:4.778vh}
+ .icon-btn{width:3.73rem;height:3.73rem}
+ .icon-btn i{width:1.68rem;height:1.68rem}
+ .btn,.choice{height:4.21rem}
+ .btn{font-size:1.584rem}
+ #technical h2{font-size:3.662rem}
+ #metrics{gap:.876rem;margin:1.5rem 0}
+ #panel{width:36rem}
+ #panel h2{font-size:3.313rem;margin:.655rem 0 1.381rem}
+ #bindings{display:grid;grid-template-columns:1fr 1fr;gap:0 1.52rem}
+ #bindings>div{font-size:1rem;min-height:3.53rem}
+ #result-meta{width:35rem}
+ #result-title{font-size:4.59rem}
+ #classification{margin-top:.87rem}
+ #classification>div{height:2.333rem}
+ #car-tray .btn{min-width:12rem}
+ #final-stats{margin-top:.692rem}
+ .row{font-size:1.143rem}
+ #technical{width:15rem}
+}
+@media(max-width:740px) {
+ #car-tray{gap:.381rem}
+ .choice{min-width:5.7rem;padding:0 .73rem}
+ .choice b{display:none}
+}
+@media(orientation:portrait){
+ :root{--pad:5.5vw;--base:max(4.75vh,env(safe-area-inset-bottom));font-size:clamp(10px,2.444vw,17px)}
+ #top .logo{font-size:1.77rem}
+ .actions{gap:.487rem}
+ .icon-btn{width:3.1rem;height:3.1rem}
+ #game[data-phase=grid] #shade,#game[data-phase=garage] #shade{background:linear-gradient(0deg,#040b16f3 0%,#0a0f1d91 25%,transparent 47%),linear-gradient(180deg,#060d1bd8,transparent 28%)}
+ #course-title{bottom:calc(var(--base) + 11.218rem)}
+ #course-title h1{font-size:min(12.66vw,5.72rem);margin-top:.7rem;margin-bottom:1.05rem}
+ #launch,.result-actions{right:var(--pad)}
+ #launch .btn,.result-actions .btn{flex:1;height:4.73rem;font-size:1.7rem;padding:0 .614rem}
+ #quick-pick{left:calc(var(--pad) - .62rem);right:auto;bottom:calc(var(--base) + 5.88rem)}
+ #quick-pick .arrow{width:3.32rem;height:3.382rem}
+ #technical{top:13.3%;transform:none;width:85%;display:grid;grid-template-columns:1fr auto}
+ #technical h2{font-size:3.51rem!important;grid-column:1;grid-row:2}
+ #technical #model-detail{font-size:.937rem;grid-column:1}
+ #metrics{display:none}
+ #data-points{grid-column:2;grid-row:2/4;align-self:center;display:grid;gap:.33rem}
+ #data-points b{font-size:1.829rem}
+ #car-tray{display:grid;grid-template-columns:2.5rem 1fr 2.5rem;row-gap:1.643rem}
+ #car-tray .btn{grid-column:1/4;min-width:80%;height:4.472rem;justify-self:center;margin:0}
+ #choices{justify-content:stretch;gap:.447rem}
+ .choice{height:3.967rem;min-width:0;flex:1;padding:0 .44rem;gap:.34rem}
+ .choice b{display:none}
+ #inspect-prompt{left:50%;bottom:calc(var(--base) + 12.68rem)}
+ #hud{--mx:5.43vw;--my:3.897vh}
+ #wrong{top:18.36%}
+ #banner{top:28%}
+ #navigation,#instruments{bottom:9.731vh}
+ #result-meta{width:89%;max-width:100%}
+ #result-title{font-size:4.56rem}
+ #classification>div{height:3.45rem}
+ #splits{margin-top:2rem}
+ #panel{width:88vw}
+ .row{min-height:4.571rem;font-size:1.26rem}
+ .menu{gap:1.249rem}.menu .btn{height:5rem;font-size:1.72rem}
+ #bindings>div{min-height:3.199rem;font-size:1.087rem}
+ #boot .logo{font-size:min(12vw,4.551rem)}
+}
+.touch #touch{display:block}
+.touch #boost-label,.touch .mouse-only,.touch button kbd{display:none}
+#touch button{width:clamp(48px,7.28vw,103px);height:clamp(48px,7.28vw,103px);border:1px solid #fff8;border-radius:50%;background:#0b162499;touch-action:none;font-size:1.361rem}
+#touch button i{width:54%;height:54%}
+#touch button.held{color:var(--black);background:var(--lime)}
+#touch .touch-left,#touch .touch-right{position:absolute;display:flex;gap:1.071vw;bottom:max(3.61vh,env(safe-area-inset-bottom));left:2.96vw;align-items:flex-end}
+#touch .touch-right{left:auto;right:2.96vw}
+#touch .gas{background:#d8ff32bc;color:var(--black);border-color:var(--lime);transform:rotate(-90deg)}
+#touch .brake{border-color:#ffb584}
+#touch .nitro,#touch .drift,#touch #touch-cam{font-size:clamp(11px,1.1vw,21px);width:clamp(44px,5.892vw,83px);height:clamp(44px,5.892vw,83px)}
+#touch .nitro{color:var(--lime)}
+#touch #touch-cam{position:absolute;right:var(--mx);top:calc(var(--my) + 10rem)}
+.touch #pause-btn{width:clamp(38px,4.34vw,58px);height:clamp(38px,4.34vw,58px)}
+.touch #pause-btn i{width:40%;height:40%}
+@media(orientation:landscape){
+ .touch #navigation{bottom:23.87vh;transform-origin:bottom left;transform:scale(.743)}
+ .touch #instruments{bottom:17.9vh;transform-origin:bottom right;transform:scale(.778)}
+ .touch #racers{display:none}
+ .touch #location{display:none}
+ .touch #touch #touch-cam{top:var(--my);right:calc(var(--mx) + 14rem + 4.5vw)}
+ .touch #bonus{bottom:9.3vh}
+}
+@media(orientation:portrait){
+ #touch .nitro,#touch .drift{position:absolute;bottom:5.68rem}
+ #touch .drift{left:.25rem}#touch .nitro{right:.25rem}
+ .touch #navigation{bottom:19.264vh;transform-origin:bottom left;transform:scale(.852)}
+ .touch #instruments{bottom:17.11vh;transform-origin:bottom right;transform:scale(.821)}
+ .touch #bonus{bottom:13vh}
+ #technical{text-shadow:0 1px 8px #000,0 1px 2px #000}
+ #game[data-phase=garage] #shade{background:linear-gradient(180deg,#030911df,#040814a0 20%,transparent 32%),linear-gradient(0deg,#030a13e3,transparent 27%)}
+}
+.reduced *{animation-duration:.001s!important;transition-duration:.001s!important}
+.reduced #boost{display:none}
+
+/* First paint and chequered flag */
+#boot{isolation:isolate;align-items:flex-start;justify-content:flex-end;background:#081221;overflow:hidden;pointer-events:auto}
+#cover,#boot:after{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:68% 52%}
+#boot:after{content:"";z-index:-1;background:linear-gradient(0deg,#041020ad,transparent 48%),linear-gradient(33deg,#061224b0,transparent 51%)}
+#loading-copy{margin:0 0 max(9vh,env(safe-area-inset-bottom)) 6vw;width:min(32rem,36vw);text-shadow:0 3px 14px #0007}
+#loading-copy .logo{font-size:min(6.1vw,5.55rem);margin:1.2rem 0 0;animation:none}
+#loading-copy .eyebrow{font-size:max(10px,.87rem)}
+#loading-copy #load-line,#loading-copy #loading{width:100%}
+#load-line{height:max(.23rem,3px);margin-top:1.8rem}
+#loading{color:var(--paper);font-size:max(.814rem,10px);letter-spacing:.104em}
+#boot-error button{margin-left:0}
+@media(max-aspect-ratio:6/5){
+ #loading-copy{width:min(76vw,34rem)}
+ #loading-copy .logo{font-size:min(13vw,5.6rem)}
+ #boot:after{background:linear-gradient(0deg,#04101fee 0%,#04101f9d 23%,transparent 55%)}
+}
+@media(orientation:portrait){
+ #cover{height:100%;object-position:73% center}
+ #loading-copy{margin-left:8vw;width:84vw}
+ #loading-copy .logo{font-size:14.3vw}
+ #loading-copy #loading{font-size:clamp(11px,2.6vw,18px)}
+}
+#flag{display:none;position:absolute;inset:0;overflow:hidden}
+[data-phase=roll] #flag{display:block}
+#game[data-phase=roll] #shade{background:radial-gradient(ellipse 43% 49% at 6% 15%,#040e21c9,transparent),linear-gradient(90deg,#07111c66,transparent 48%),linear-gradient(0deg,#040912af,transparent 23%)}
+#flag:before,#flag:after{content:"";position:absolute;left:0;right:0;top:0;height:6.22vh;background:#06090e;animation:bars .68s both}
+#flag:after{top:auto;bottom:0;transform-origin:bottom}
+#flag:before{transform-origin:top}
+@keyframes bars{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.flag-copy{position:absolute;top:14.5vh;left:var(--pad);animation:flag-in .64s ease-out both;text-shadow:0 .2rem 1.2rem #000b}
+.chequer{width:3.6em;height:1.2em;background:repeating-conic-gradient(white 0 25%,#101827 0 50%) 0/1.2em 1.2em;transform:skew(-13deg)}
+#flag-title{font-size:min(6.26rem,15vw);margin:.71rem 0 1rem -.04em}
+#flag-time{font:italic 900 1.94rem/1 var(--display);letter-spacing:.026em;color:var(--lime)}
+@keyframes flag-in{from{opacity:0;transform:translateX(-10%)}to{opacity:1;transform:none}}
+#skip-film{position:absolute;gap:.7em;font-size:max(.81rem,11px);letter-spacing:.062em;padding:0 1.04em;height:max(2.61rem,36px);background:#08121eeb;border:1px solid #ccd8ed62;white-space:nowrap}
+#skip-film{bottom:8.3vh;right:var(--pad)}
+#skip-film i{color:var(--lime)}
+#skip-film:hover{border-color:var(--lime)}
+#game[data-phase=finish] #shade{animation:shade-in .73s both}
+@keyframes shade-in{from{opacity:.4}to{opacity:1}}
+#classification>div{animation:flag-in .325s both;white-space:nowrap}
+#classification>div:nth-child(2){animation-delay:.04s}
+#classification>div:nth-child(3){animation-delay:.08s}
+#classification>div:nth-child(4){animation-delay:.12s}
+#classification>div:nth-child(5){animation-delay:.16s}
+#record{white-space:nowrap}
+@media(max-height:570px) and (orientation:portrait){
+ #classification>div{height:2.7rem}
+ #result-meta #splits{margin-top:1.1rem}
+ #result-title{font-size:3.66rem}
+}
+/* The controls editor retains the existing dark glass and slanted buttons. */
+#pad-loss{margin-top:1.25rem;padding:.76rem 1rem;background:#0c2234da;border-left:.21rem solid var(--aqua);font:700 max(.95rem,13px)/1.35 var(--body);letter-spacing:.015em;text-transform:none;color:#effaff}
+#pause-recover kbd{margin-left:auto;color:var(--aqua);font-size:max(.8rem,10px)}
+#pause .menu{margin-top:1.75rem}
+#pause #pad-loss:not([hidden])+.menu{margin-top:1.1rem}
+@media(orientation:landscape) and (max-height:530px){
+ #panel:has(#pause:not([hidden])){width:min(63rem,89vw);padding-block:.8rem}
+ #pause .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1.51rem;margin-top:1.34rem}
+ #pause .menu .btn{height:max(4.68rem,39px);font-size:max(1.62rem,14px);padding-inline:1.5rem}
+ #pause-info{font-size:max(1rem,10px);margin-top:0}
+ #pad-loss{font-size:12px;margin-top:.91rem;padding-block:.52rem}
+}
+@media(orientation:portrait) and (max-height:690px){
+ #pause .menu{gap:.83rem}
+ #pause .menu .btn{height:4.66rem}
+}
+@media(max-width:580px){
+ #game[data-phase=grid] #toast{top:calc(max(4.6vh,env(safe-area-inset-top)) + 4.4rem);min-width:12rem;font-size:11px}
+}
+#modal.editing{background:linear-gradient(90deg,#06101bfb,#08101ef2 43%,#07101b9e 76%,#07101b53)}
+#modal.editing #panel{position:relative;width:min(46rem,92vw);height:min(49rem,95vh);max-height:100%;display:flex;flex-direction:column;overflow:hidden;touch-action:auto;padding:1rem .7rem}
+.editing .panel-heading{margin-bottom:1.1rem}
+#controls,#control-body{min-height:0;display:flex;flex:1;flex-direction:column}
+#control-top,#tabs,#control-actions,#live{display:flex;align-items:center}
+#control-top{justify-content:space-between;gap:1rem}
+#panel #controls h2{font-size:3.37rem;margin:.26rem 0 .71rem}
+#tabs{gap:.24rem}
+#tabs button{font:900 1.13rem/1 var(--display);letter-spacing:.024em;background:#e3efff12;transform:skew(-7deg);padding:.79rem 1.07rem;min-height:33px}
+#tabs button[aria-pressed=true],#bindings button:hover,#tabs button:hover{background:var(--lime);color:var(--black)}
+#live{font-size:max(.78rem,10px);gap:.29rem;margin:1rem 0 .64rem;letter-spacing:.058em}
+#live b{color:var(--aqua);margin-right:.71rem}
+#live span{position:relative;isolation:isolate;flex:1;text-align:center;padding:.64em .05em;background:#52668240;border-bottom:2px solid #ffffff24;color:#e0e6ee;white-space:nowrap}
+#live .on{color:var(--aqua);background:#1d665d77}
+#live span:before{content:"";position:absolute;bottom:-2px;left:0;height:3px;width:var(--level,0);background:var(--aqua)}
+#control-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8298ac5c transparent;padding:.66rem .79rem .49rem .34rem;margin:0 -.25rem;touch-action:pan-y;min-height:0;flex:1}
+#control-note,.tips,#pad-state{font-weight:500;font-size:max(.925rem,12px);line-height:1.38;text-transform:none;letter-spacing:.009em;color:#c6d2df;margin:0 0 .8rem}
+#pad-state{color:var(--aqua);text-transform:uppercase;font-weight:700;font-size:max(.83rem,11px);letter-spacing:.081em}
+#tuning .row{gap:.55rem;justify-content:space-between;font-size:max(.946rem,12px);min-height:max(3rem,38px)}
+#tuning input{width:42%;touch-action:pan-y}
+#tuning b{min-width:3.5em}
+#bindings{display:block;margin:0 0 1rem;border-top:0}
+#controls #bindings>div{display:grid;grid-template-columns:minmax(0,1fr) 25% 25%;gap:.54rem;padding:.34rem 0;min-height:0;font-size:max(.942rem,12px)}
+#controls #bindings.pad-bind>div{grid-template-columns:minmax(0,1fr) 35%}
+#controls #bindings .bind-head{font-size:max(.776rem,10px);color:#a9bbce;letter-spacing:.104em;padding:.84rem 0}
+.bind-head span:not(:first-child){text-align:center}
+#bindings button{font-size:max(.937rem,12px);font-weight:700;border:1px solid #dce5f63d;min-height:max(2.06rem,32px);background:#dce9f610;letter-spacing:.027em}
+#bindings button:hover{background:var(--lime)}
+#control-actions{gap:1.11rem;border-top:1px solid #8191a952;padding-top:1.04rem}
+#control-actions .btn,#bind-dialog .btn{font-size:1.26rem;height:max(3.14rem,38px);padding:0 1.62rem}
+#restore{margin-right:auto;gap:.55rem;letter-spacing:.04em;font-size:max(.836rem,11px);min-height:36px}
+#restore:hover{color:var(--lime)}
+#bind-dialog{position:absolute;inset:0;background:#08101ce6;display:grid;place-items:center;backdrop-filter:blur(.58rem)}
+#bind-dialog>div{padding:2rem 1.63rem 2.38rem;border-top:.25rem solid var(--lime);background:#101d2c;width:min(30rem,94%);box-shadow:0 .82rem 3rem #0004}
+#bind-dialog .eyebrow{margin-bottom:1.12rem!important;color:var(--lime)}
+#bind-dialog p{font-size:max(1rem,13px);text-transform:none;margin:1.4rem 0 2rem;line-height:1.4}
+#bind-dialog button{margin-right:1.13rem}
+#touch-preview{height:12rem;position:relative;background:linear-gradient(133deg,#223246,#10161d);border:1px solid #ffffff30;overflow:hidden}
+#touch-preview div{position:absolute;bottom:var(--lift);left:var(--side);display:flex;gap:.46rem;transform:scale(var(--sz));transform-origin:left bottom}
+#touch-preview div+div{right:var(--side);left:auto;transform-origin:right bottom}
+#touch-preview b{width:3.23rem;height:3.23rem;display:grid;place-items:center;border:1px solid #fff7;border-radius:50%;font-size:1.66rem}
+#touch-preview div+div b:first-child{font-size:.73rem}
+#touch-preview div+div b:last-child{background:var(--lime);color:var(--black);transform:rotate(-90deg)}
+@media(max-width:900px) and (orientation:landscape){
+ #modal.editing #panel{width:min(68rem,92vw);height:100%}
+ #tabs button,#control-actions .btn,#bind-dialog .btn{font-size:max(14px,1.32rem)}
+ .editing .panel-heading{position:absolute;right:1rem;top:1rem;z-index:1}
+ .editing .panel-heading .eyebrow{display:none}
+ #control-top{margin-right:5rem}
+ #live{margin:.64rem 0 0}
+ #control-actions{padding-top:.68rem}
+}
+@media(orientation:portrait){
+ #modal.editing #panel{margin:0 auto;width:94vw;height:96vh}
+ #control-top{display:block}
+ #panel #controls h2{font-size:4rem;margin-bottom:1.42rem}
+ #tabs button{flex:1;min-height:40px;font-size:max(14px,1.21rem)}
+ #live{margin:1.27rem 0 .44rem;letter-spacing:0}
+ #live b{display:none}
+ #bindings button{min-height:39px;font-size:max(11px,1.04rem)}
+ #controls #bindings>div{font-size:max(11px,1.08rem)}
+ #control-actions .btn,#bind-dialog .btn{font-size:max(14px,1.42rem);padding:0 1.3rem;gap:.52rem}
+ #restore{font-size:max(10px,.9rem)}
+}
+
+/* Scale whole touch clusters, with room for the dials at the
+   highest and widest permitted settings. No overlay moves a held pedal. */
+.touch{
+ --pedal:min(calc(clamp(50px,7.28vw,103px) * var(--pad-size)),19vh,12.2vw);
+ --mini:max(42px,calc(.808 * var(--pedal)));
+ --floor:max(var(--pad-lift),env(safe-area-inset-bottom));
+ --cluster:calc(var(--floor) + var(--pedal));
+}
+#touch button{width:var(--pedal);height:var(--pedal)}
+#touch .nitro,#touch .drift,#touch #touch-cam{width:var(--mini);height:var(--mini)}
+#touch .touch-left,#touch .touch-right{bottom:var(--floor);left:max(var(--pad-side),env(safe-area-inset-left));gap:1.11vw}
+#touch .touch-right{right:max(var(--pad-side),env(safe-area-inset-right));left:auto}
+.touch #instruments,.touch #navigation{bottom:calc(var(--cluster) + 2.28vh)}
+@media(orientation:landscape){
+ .touch #touch #touch-cam{right:calc(var(--mx) + 11rem + 5.6vw)}
+ .touch #bonus{bottom:calc(var(--cluster) + 1.15vh)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .touch #instruments{transform:scale(.72)}
+ .touch #best-line{display:none}
+}
+@media(orientation:portrait){
+ .touch{--pedal:min(calc(clamp(50px,10vw,96px) * var(--pad-size)),14vh,16.2vw);--cluster:calc(var(--floor) + var(--pedal) + var(--mini) + 1.3vh)}
+ #touch .nitro,#touch .drift{bottom:calc(var(--pedal) + 1.3vh)}
+ .touch #touch #touch-cam{top:calc(var(--my) + 5.35rem);left:var(--mx);right:auto}
+ .touch #racers{display:none}
+ .touch #location,.touch #bonus{display:none}
+ .touch #navigation,.touch #instruments{transform:scale(.79)}
+}
+@media(max-width:365px){
+ .touch #instruments,.touch #navigation{transform:scale(.68)}
+ #restore i,#control-actions i{display:none}
+ #control-actions .btn{padding:0 1.09rem}
+}
+
+
+@media(orientation:portrait){
+ #cover{object-position:76% 60%}
+ #game[data-phase=finish] #shade{background:linear-gradient(180deg,#020a16f0 0%,#08101ebe 39%,#09112415 63%,#050b1488 93%)}
+ #classification,#final-stats,#splits{filter:drop-shadow(0 .07rem .24rem #080e17)}
+}
+@media(max-aspect-ratio:6/5) and (orientation:landscape){
+ #cover{object-position:81% 53%}
+}
+@media(orientation:landscape) and (max-height:430px){
+ #flag-time{font-size:1.65rem}
+ #flag-title{font-size:5rem}
+}
+
+
+/* Optional pace reference */
+#ghost-note{font-size:max(.84rem,11px);line-height:1.35;text-transform:none;color:#c7d4df;font-weight:500;padding:.37rem 0 .68rem}
+#pace-delta{font-size:max(.77rem,10px);letter-spacing:.071em;margin-top:.2rem;color:var(--aqua);font-weight:700}
+#pace-delta b{display:inline-block;margin-left:.44rem;text-align:right;font-size:max(.92rem,12px);color:var(--paper);letter-spacing:.02em}
+#pace-delta.ahead b{color:var(--lime)}
+#settings #settings-rows .row{min-height:2.97rem}
+#panel:has(#settings:not([hidden])){padding-block:1.05rem}
+#panel #settings h2{font-size:3.67rem;margin:.66rem 0 1.23rem -.04em}
+#settings #settings-rows{margin-bottom:.74rem}
+@media(max-height:550px){
+ #settings #settings-rows .row{min-height:36px}
+ #settings #settings-rows .row{font-size:max(12px,1.24rem)}
+}
+@media(orientation:portrait){
+ #settings #settings-rows .row{min-height:4.2rem}
+}
+
+/* A two-key option for keyboards with a limited rollover matrix. */
+#gas-mode b{display:flex;gap:.78em;align-items:center}
+#gas-mode b:after{content:"";display:inline-block;width:.56em;height:.56em;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);margin-right:.32em}
+#gas-mode[aria-pressed=true] b{color:var(--aqua)}
+#gas-held{position:absolute;left:50%;top:2.8%;transform:translate(-50%,-60%) skew(-9deg);background:var(--aqua);color:#061521;padding:.33em .7em;font-size:max(.72rem,10px);font-weight:900;letter-spacing:.092em;white-space:nowrap;text-shadow:none}
+#flag .eyebrow{font-size:max(.97rem,10px)}
+#flag-place,#flag-time{text-shadow:0 1px 3px #061321ab,0 2px 1.2rem #03122c}
+
+#online-btn svg{width:1.04em;height:1.04em;stroke:var(--aqua);stroke-width:1.8;fill:none;pointer-events:none}
+#online-btn{gap:.55em}
+#online p,#online-status,#online-live{text-transform:none;letter-spacing:.006em}
+#connection-status{position:absolute;left:50%;top:32%;transform:translateX(-50%) skew(-8deg);padding:.52em .96em;background:#08121de8;color:var(--lime);font-weight:900;letter-spacing:.04em;font-size:clamp(12px,1rem,19px);white-space:nowrap;pointer-events:none}
+#panel #online h2{margin:1.06rem 0 .3rem;font-size:3.76rem}
+#online .online-kicker,#share-room label{display:block;letter-spacing:.12em;text-transform:uppercase;font-weight:900;font-size:max(11px,.81rem);color:var(--aqua);margin:0 0 1.32rem}
+#online .btn{width:calc(100% - .8rem);margin:0 .4rem .82rem;font-size:max(16px,1.32rem);min-height:42px}
+#online input{font:700 max(16px,1.22rem) Barlow,sans-serif;min-width:0;min-height:42px;height:3.85rem;cursor:text;user-select:text;-webkit-user-select:text;background:#0b1523ed;border:1px solid #ffffff61;border-radius:3px;padding:0 .91rem;width:100%;color:white}
+#online input:focus{border-color:var(--aqua);box-shadow:0 0 0 1px var(--aqua)}
+#online input::placeholder{color:#becad6}
+#join-bar{display:flex;gap:.96rem;align-items:flex-start;margin:0 .4rem}
+#join-bar .btn{flex:none;width:6.5rem;margin:0;padding:0}
+#online p,#online-status,#online-live{font-size:max(13px,1rem);font-weight:500;line-height:1.4;color:#c6d1de;margin:.9rem .4rem 0}
+#online-status,#online-live{color:var(--lime);font-weight:700}
+#online-status:empty{display:none}
+#online-live{margin:0 0 1rem}
+#share-room input{letter-spacing:.12em;text-align:center;font-weight:900;font-size:max(1.8rem,21px);margin-bottom:1rem}
+#duel-cars{margin:0 .4rem 1.35rem}
+#duel-cars div{display:grid;grid-template-columns:.44em 3.15em auto minmax(0,1fr) auto 3.46em;align-items:center;gap:.37rem;padding:.65rem 0;min-height:4.1rem;border-bottom:1px solid #ffffff40;font-weight:700;text-transform:uppercase;font-size:max(.87rem,12px)}
+#duel-cars div:before{content:'';width:.42em;height:1.22em;transform:skew(-12deg);background:var(--tint)}
+#duel-cars b{grid-column:4;text-align:center;font-family:var(--display);font-weight:900;font-size:max(1.46rem,17px);line-height:1;letter-spacing:.015em}
+#duel-cars em{grid-column:6;color:var(--aqua);font-style:normal;text-align:right}
+#duel-cars .arrow{width:clamp(36px,2.7rem,52px);height:clamp(38px,2.7rem,52px);border:1px solid #ffffff3b;background:#132638aa;color:var(--aqua)}
+#duel-cars .arrow:disabled{opacity:.2}
+#duel-cars #duel-rival b{grid-column:3/6}
+#duel-cars #duel-rival{min-height:max(48px,4.45rem)}
+#game.duel #pause [data-act=again],#game.duel [data-act=ghost],#game.duel #ghost-note{display:none!important}
+#game.duel #racers .driver.remote{color:var(--aqua);font-weight:900}
+@media(orientation:portrait){
+ #launch{display:grid;grid-template-columns:1.23fr 1fr 1fr;gap:.57rem;right:var(--pad)}
+ #launch .btn{width:100%;padding-inline:.39rem;gap:.22rem;font-size:clamp(14px,4.41vw,21px)}
+ #launch .btn kbd,#launch .btn i,#launch #online-btn svg{display:none}
+ #launch #online-btn{color:var(--aqua)}
+}
+@media(min-aspect-ratio:11/10) and (max-aspect-ratio:3/2){
+ #launch{gap:.73rem}
+ #launch .btn{padding-inline:1.18rem}
+}
+@media(orientation:landscape) and (max-width:670px){
+ #launch{gap:.72rem}
+ #launch .btn{padding-inline:.87rem;font-size:1.46rem;gap:.55rem}
+ #online-btn svg{display:none}
+}
+@media(orientation:landscape) and (max-width:540px){
+ #launch .btn kbd,#launch .btn i{display:none}
+ #online-btn{color:var(--aqua)}
+}
+@media(orientation:landscape) and (max-aspect-ratio:11/10){
+ #launch{gap:.81rem}
+ #launch .btn{padding-inline:1.2rem}
+}
+@media(max-height:525px) and (orientation:landscape){
+ #panel:has(#online:not([hidden])){width:min(90vw,60rem);margin-block:auto;padding-block:.5rem}
+ #panel #online h2{margin:.2rem 0;font-size:2.84rem}
+ #online .online-kicker{margin:0 0 .6rem}
+ #online-choice,#online-pair,#online-search,#share-room{display:grid;grid-template-columns:1fr 1fr;gap:.66rem}
+ #online .btn,#online p,#share-room input,#duel-cars{margin-block:0}
+ #join-bar,#online p,#share-room,#share-room label,#duel-cars{grid-column:1/-1}
+ #online-search>[data-act=cancel-match]{grid-column:1/-1;justify-self:start}
+ #duel-cars div{padding:.5rem 0}
+ #online-status{margin-top:.55rem}
+}
+
+</style>
+</head>
+<body>
+<main id="game" data-phase="boot">
+  <canvas id="world" aria-label="Porto Lume street circuit"></canvas>
+  <div id="lens"><div id="flash"></div><div id="boost"></div></div>
+  <div id="shade"></div>
+  <header id="top">
+    <div class="logo"><b class="triple"></b>Breakwater</div>
+    <div class="actions">
+      <button data-act="sound" title="Mute (M)" aria-label="Toggle sound" class="icon-btn" id="sound-button"><i data-icon="sound"></i></button>
+      <button data-act="settings" title="Settings" aria-label="Settings" class="icon-btn"><i data-icon="settings"></i></button>
+      <button data-act="controls" title="Controls (H)" aria-label="Controls" class="icon-btn"><i data-icon="controls"></i></button>
+      <button data-act="full" title="Full screen (F)" aria-label="Toggle full screen" class="icon-btn full"><i data-icon="full"></i></button>
+    </div>
+  </header>
+  <section id="gate" aria-label="Starting grid">
+    <div id="course-title">
+      <div class="eyebrow race-type"><b></b> Street circuit &nbsp; / &nbsp; High Tide</div>
+      <h1>Porto Lume</h1>
+      <div class="race-data"><span><i data-icon="flag"></i>3 Laps</span><span id="distance">7.58 KM</span><button data-act="difficulty" title="Change difficulty"><i data-icon="level"></i><b id="difficulty">Sport</b><i data-icon="down"></i></button></div>
+    </div>
+    <div id="launch">
+      <button class="btn primary" data-act="start"><kbd>W</kbd><span>Start race</span><i data-icon="fast"></i></button>
+      <button class="btn ghost" data-act="garage"><kbd>G</kbd><span>Garage</span></button>
+      <button id="online-btn" class="btn ghost" data-act="online"><kbd>O</kbd><span>Online</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+    </div>
+    <div id="quick-pick">
+      <button class="arrow" data-act="prev" title="Previous car (←)" aria-label="Previous car"><i data-icon="left"></i></button>
+      <button class="car-identity" data-act="garage" aria-label="Inspect car in garage"><em id="race-no">07</em><span id="race-car">Vesper VX</span></button>
+      <button class="arrow" data-act="next" title="Next car (→)" aria-label="Next car"><i data-icon="right"></i></button>
+    </div>
+  </section>
+  <section id="garage" aria-label="Garage">
+    <div id="bay-top">
+      <button class="back" data-act="back"><i data-icon="left"></i> Garage</button>
+      <div id="garage-tools">
+        <button class="text-btn" data-act="rev" title="Rev engine (R)"><i data-icon="tach"></i><span>Rev</span></button>
+        <button class="text-btn" data-act="photo" title="Hide interface (Tab)"><i data-icon="camera"></i><span>Inspect</span></button>
+      </div>
+    </div>
+    <div id="technical">
+      <div class="eyebrow"><b id="model-index">01</b><span class="faded">&nbsp; / &nbsp;05</span></div>
+      <h2 id="model-name">Vesper</h2>
+      <div id="model-detail">MID V8 &nbsp;•&nbsp; RWD</div>
+      <div id="metrics"></div>
+      <div id="data-points"><div><b id="power"></b>HP</div><div><b id="weight"></b>KG</div></div>
+    </div>
+    <div id="inspect-prompt"><i data-icon="orbit"></i><span>Drag to rotate</span><span class="mouse-only"> &nbsp; / &nbsp; Scroll to zoom</span></div>
+    <div id="car-tray">
+      <button class="arrow" data-act="prev" aria-label="Previous car"><i data-icon="left"></i></button>
+      <div id="choices"></div>
+      <button class="arrow" data-act="next" aria-label="Next car"><i data-icon="right"></i></button>
+      <button class="btn primary" data-act="pick"><span>Select car</span><i data-icon="check"></i></button>
+    </div>
+    <button class="icon-btn" id="unhide" data-act="photo" title="Return to garage" aria-label="Return to garage"><i data-icon="back"></i></button>
+  </section>
+  <section id="hud" aria-label="Race display">
+    <div id="status">
+      <div id="position"><b id="rank">5</b><span>/ 5</span></div>
+      <div id="racers"></div>
+    </div>
+    <div id="timing">
+      <button id="pause-btn" class="icon-btn" data-act="pause" title="Pause (Esc)" aria-label="Pause"><i data-icon="pause"></i></button>
+      <div id="lap-label"><span>Lap</span> <strong id="lap">1</strong><b>/ 3</b></div>
+      <div class="clock" id="lap-time">0:00.000</div>
+      <div class="clock" id="best-line">Best &nbsp;<span id="best-time"></span></div>
+      <div id="pace-delta" class="clock" hidden>Ghost <b></b></div>
+    </div>
+    <div id="navigation"><canvas id="map" width="448" height="448"></canvas>
+      <div id="location"><i data-icon="pin"></i><span id="district">Porto Lume</span></div>
+    </div>
+    <div id="instruments">
+      <canvas id="dial" width="550" height="540"></canvas>
+      <div id="gas-held" hidden>Gas on</div><div id="gear">1</div><div id="speed">0</div><div id="unit">KM/H</div>
+      <div id="bottle"><i data-icon="bolt"></i><div><b id="nitrous"></b></div></div>
+      <div id="boost-label"><kbd>Shift</kbd> Nitro</div>
+    </div>
+    <div id="wrong" hidden><i data-icon="warn"></i><span>Wrong way</span> <button class="text-btn" data-act="reset"><kbd>R</kbd> Recover</button></div>
+    <div id="bonus"></div>
+    <div id="banner" hidden><b id="banner-text"></b><small id="banner-detail"></small></div>
+    <div id="touch">
+      <div class="touch-left"><button data-pad="left" aria-label="Steer left"><i data-icon="left"></i></button><button data-pad="right" aria-label="Steer right"><i data-icon="right"></i></button></div>
+      <div class="touch-right">
+        <button class="drift" data-pad="drift" aria-label="Handbrake">Drift</button>
+        <button class="nitro" data-pad="nitro" aria-label="Nitro"><i data-icon="bolt"></i></button>
+        <button class="brake" data-pad="stop" aria-label="Brake"><i data-icon="brake"></i></button>
+        <button class="gas" data-pad="gas" aria-label="Throttle"><i data-icon="fast"></i></button>
+      </div>
+      <button id="touch-cam" data-act="camera" aria-label="Camera"><i data-icon="camera"></i></button>
+    </div>
+  </section>
+  <section id="flag" aria-label="Finish">
+    <div class="flag-copy">
+      <div class="eyebrow"><b class="chequer"></b><span id="flag-place">Porto Lume</span></div>
+      <h2 id="flag-title"></h2>
+      <div id="flag-time"></div>
+    </div>
+    <button data-act="results" id="skip-film"><kbd>Enter</kbd> Skip to results <i data-icon="fast"></i></button>
+  </section>
+  <section id="result" aria-label="Race results">
+    <div id="result-meta">
+      <div class="eyebrow"><b class="triple"></b><span id="final-place">Porto Lume</span><span id="final-mode"></span></div>
+      <h2 id="result-title">1st place</h2>
+      <div id="final-total"><span id="final-time"></span><span id="record" hidden>Personal best</span></div>
+      <div id="classification"></div>
+      <div id="splits"></div>
+      <div id="final-stats"></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn primary" data-act="again"><kbd>R</kbd><span>Race again</span><i data-icon="fast"></i></button>
+      <button class="btn ghost" data-act="grid"><i data-icon="flag"></i><span>Grid</span></button>
+    </div>
+  </section>
+  <section id="modal" role="dialog" aria-modal="true" aria-label="Options" hidden>
+   <div id="panel">
+    <div class="panel-heading">
+      <div class="eyebrow"><b class="triple"></b>Breakwater</div>
+      <button class="icon-btn" data-act="back" title="Back (Esc)" aria-label="Back"><i data-icon="close"></i></button>
+    </div>
+    <div id="online" hidden>
+      <h2>Race online</h2>
+      <div class="online-kicker">2 drivers &nbsp; / &nbsp; 3 rivals &nbsp; / &nbsp; 3 laps</div>
+      <div id="online-choice">
+        <button class="btn primary" data-act="quick"><span>Quick match</span><i data-icon="fast"></i></button>
+        <button class="btn" data-act="host"><span>Create private room</span><i data-icon="flag"></i></button>
+        <div id="join-bar">
+          <input id="room-input" maxlength="512" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Room code or invite link" placeholder="Code or invite link">
+          <button class="btn" data-act="join"><span>Join</span><i data-icon="right"></i></button>
+        </div>
+        <p>Private rooms use this site’s relay. Quick Match uses PeerJS and Google STUN and can reveal your IP to your rival.</p>
+      </div>
+      <div id="online-search" hidden>
+        <div id="share-room" hidden>
+          <label for="room-code">Private room</label>
+          <input type="text" readonly id="room-code" spellcheck="false">
+          <button class="btn" data-act="copy"><span id="copy-label">Copy invite</span></button>
+        </div>
+        <button class="btn ghost" data-act="cancel-match"><span>Cancel</span></button>
+      </div>
+      <div id="online-pair" hidden>
+        <div id="duel-cars">
+          <div id="duel-you">
+            <span>You</span>
+            <button class="arrow" data-act="duel-prev" aria-label="Previous available car"><i data-icon="left"></i></button>
+            <b aria-live="polite"></b>
+            <button class="arrow" data-act="duel-next" aria-label="Next available car"><i data-icon="right"></i></button>
+            <em></em>
+          </div>
+          <div id="duel-rival"><span>Rival</span><b></b><em></em></div>
+        </div>
+        <button class="btn primary" data-act="ready" id="online-ready"><span>Ready to race</span><i data-icon="fast"></i></button>
+        <button class="btn ghost" data-act="cancel-match"><span>Leave room</span></button>
+      </div>
+      <div id="online-status" role="status" aria-live="polite"></div>
+    </div>
+    <div id="pause">
+      <h2>Paused</h2>
+      <div id="pause-info"></div>
+      <div id="online-live" hidden>Race continues while this menu is open.</div>
+      <div id="pad-loss" role="status" hidden>Controller disconnected. Release the controls, then resume when ready.</div>
+      <div class="menu">
+        <button class="btn primary" data-act="resume"><span>Resume</span><i data-icon="fast"></i></button>
+        <button class="btn" data-act="reset" id="pause-recover" aria-label="Recover car and resume"><i data-icon="pin"></i><span>Recover car</span><kbd>R</kbd></button>
+        <button class="btn" data-act="again"><i data-icon="restart"></i><span>Restart race</span></button>
+        <button class="btn" data-act="controls"><i data-icon="controls"></i><span>Controls</span></button>
+        <button class="btn" data-act="settings"><i data-icon="settings"></i><span>Settings</span></button>
+        <button class="btn" data-act="grid"><i data-icon="flag"></i><span>Return to grid</span></button>
+      </div>
+    </div>
+    <div id="settings">
+      <h2>Settings</h2>
+      <div id="settings-rows">
+        <button class="row" data-act="difficulty" id="difficulty-option"><span>Difficulty</span><b id="level"></b><i data-icon="right"></i></button>
+        <div id="difficulty-hint"></div>
+        <button class="row" data-act="quality"><span>Graphics</span><b id="quality"></b><i data-icon="right"></i></button>
+        <button class="row" data-act="motion"><span>Camera motion</span><b id="motion"></b><i data-icon="right"></i></button>
+        <button class="row" id="film-option" data-act="broadcast"><span>Finish camera</span><b id="film-mode"></b><i data-icon="right"></i></button>
+        <button class="row" data-act="ghost"><span>Best lap ghost</span><b id="ghost-mode"></b><i data-icon="right"></i></button>
+        <p id="ghost-note" hidden>Compares starts and flying laps separately. Saves after you finish a race.</p>
+        <button class="row" data-act="units"><span>Speed</span><b id="units"></b><i data-icon="right"></i></button>
+        <button class="row" data-act="voice"><span>Announcer</span><b id="voice"></b><i data-icon="right"></i></button>
+        <label class="row" for="sfx">Effects<input type="range" id="sfx" min="0" max="100"><b id="sfx-value"></b></label>
+        <label class="row" for="music">Music<input type="range" id="music" min="0" max="100"><b id="music-value"></b></label>
+      </div>
+      <button class="btn primary" data-act="back"><span>Done</span><i data-icon="check"></i></button>
+    </div>
+    <div id="controls">
+      <div id="control-body">
+        <div id="control-top">
+          <h2>Controls</h2>
+          <div id="tabs" aria-label="Control types"><button data-tab="keys">Keyboard</button><button data-tab="pad">Gamepad</button><button data-tab="touch">Touch</button></div>
+        </div>
+        <div id="live" aria-label="Live inputs">
+          <b>Live input</b><span id="meter-gas">Gas</span><span id="meter-stop">Brake</span>
+          <span id="meter-left">← Left</span><span id="meter-right">Right →</span>
+          <span id="meter-drift">Drift</span><span id="meter-nitro">Nitro</span>
+        </div>
+        <div id="control-scroll">
+          <div id="pad-state" hidden></div>
+          <div id="control-note"></div>
+          <div id="touch-preview" hidden><div><b>‹</b><b>›</b></div><div><b>Drift</b><b>⚡</b><b>Ⅱ</b><b>»</b></div></div>
+          <div id="tuning"></div>
+          <div id="bindings"></div>
+          <p class="tips">Drift or draft behind a rival to refill nitro. Follow the turquoise arrows for shortcuts.</p>
+        </div>
+        <div id="control-actions">
+          <button id="restore"><i data-icon="restart"></i>Restore defaults</button>
+          <button class="btn ghost" data-act="back">Cancel</button>
+          <button class="btn primary" id="apply-controls">Apply<i data-icon="check"></i></button>
+        </div>
+      </div>
+      <div id="bind-dialog" role="dialog" aria-modal="true" aria-labelledby="bind-question" hidden>
+        <div><div class="eyebrow">Change binding</div><h2 id="bind-question"></h2>
+          <p id="bind-message" role="status"></p>
+          <div><button class="btn ghost" id="bind-cancel">Cancel</button>
+          <button class="btn ghost" id="bind-clear">Clear</button>
+          <button class="btn primary" id="bind-swap">Swap</button></div>
+        </div>
+      </div>
+    </div>
+   </div>
+  </section>
+  <div id="toast" hidden></div>
+  <div id="connection-status" role="status" hidden></div>
+  <div id="boot">
+    <picture><source media="(orientation:portrait)" srcset="assets/porto-lume-portrait.688372077c0795bf.webp"><img id="cover" alt="" fetchpriority="high" src="assets/porto-lume.821049d19f00faec.webp"></picture>
+    <div id="loading-copy">
+    <div class="eyebrow race-type"><b></b> Porto Lume &nbsp; / &nbsp; High Tide</div>
+    <div class="logo"><b class="triple"></b>Breakwater</div>
+    <div id="load-line"><b id="load-fill"></b></div>
+    <div id="loading"><span id="stage">Preparing Porto Lume</span><span id="percent">0%</span></div>
+    <div id="boot-error" hidden></div>
+    </div>
+  </div>
+</main>
+<script id="content" type="application/json">{"art":{"sky":"assets/perf-sky.f6fff10c4c8352dc.webp","light":"assets/perf-light.e440d50556dd74d7.webp","asphalt":"assets/perf-asphalt.387555e1e4b0b809.webp","normal":"assets/perf-normal.403ea13b3cd9567f.webp","grass":"assets/perf-grass.c523640d47153ae5.webp","rock":"assets/perf-rock.4a8ae9e084eeb0c2.webp","cliff":"assets/perf-cliff.fd6f01ea9690be53.webp","concrete":"assets/perf-concrete.5585d36b1b280aba.webp","range":"assets/perf-range.f8c30aedaf77ca79.webp","trees":"assets/trees.26aba83772e3c9aa.webp","crowd":"assets/crowd.1af305c5c22385d3.webp"},"sound":{"idle":"media/perf-idle.19737eadc974e14f.mp3","Veloce":"media/perf-Veloce.41410d4b35dbb66e.mp3","Rumble":"media/perf-Rumble.768055b628b652c3.mp3","Charge":"media/perf-Charge.8bbc496f82629686.mp3","slide":"media/perf-slide.f1721348e4ef4dc4.mp3","road":"media/perf-road.3b5bbc6fe096d9d5.mp3","grit":"media/perf-grit.c2d0549d3c581801.mp3","stands":"media/perf-stands.e74bd5d9c9111713.mp3","puddle":"media/perf-puddle.9e123956fe076d23.mp3","spray":"media/perf-spray.ed5df6d27ea9e6ce.mp3","falls":"media/perf-falls.3d6688c9aab54597.mp3","Lever":"media/Lever.a1f00a68edf4574b.mp3","Braking":"media/Braking.b68a5c3885c0d1dd.mp3","Scrape":"media/Scrape.88990dba5ea9616f.mp3","Drift":"media/Drift.2c253a196bfb68cf.mp3","Announcer":"media/Announcer.f107b6c35183c612.mp3","Impacts":"media/Impacts.767a8a19f125b727.mp3","Turbo":"media/Turbo.e82ef2fa57bdd83c.mp3","Rev":"media/Rev.ba216bae2ddf8517.mp3","Slipstream":"media/Slipstream.012ad74a70ec8827.mp3","Riviera":"media/Riviera.6bae6fe128088627.mp3","Afterburn":"media/Afterburn.5f2cde0b64546df5.mp3"}}</script>
+<script src="assets/game.7192f690071e2fcd.js"></script>
+<script type="text/plain" id="licenses">Three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Barlow
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Barlow Condensed
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</script>
+</body>
+</html>
