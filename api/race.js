@@ -113,7 +113,7 @@ async function enter(s,m){
   }
   if(s.ws.readyState!==1||seats.get(s.key)!==s)return;
   s.live=true;s.alive=true;
-  send(s,{op:'waiting'});route(s,'?');
+  send(s,{op:'waiting',sparse:1});route(s,'?');
   clearTimeout(s.guard);
   s.pulse=setInterval(()=>{
     if(!s.alive)return s.ws.terminate();
@@ -167,7 +167,12 @@ wss.on('connection',ws=>{
     if(!binary&&m?.op==='leave'){s.leaving=true;ws.close(1000);return}
     if(!s.live)return reject(s,'invalid');
     if(!s.link)return;
-    if(binary?(!s.host||data.length!==frameBytes):!allowed(s,m))return reject(s,'invalid');
+    if(binary){
+      const full=data.length===frameBytes;
+      const sparse=data.length>=76&&data.length<frameBytes&&data.length%4===0&&
+        data[0]===66&&data[1]===87&&data[2]===1;
+      if(!s.host||(!full&&!sparse))return reject(s,'invalid')
+    }else if(!allowed(s,m))return reject(s,'invalid');
     route(s,binary?'b':'t',data)
   })
 });
