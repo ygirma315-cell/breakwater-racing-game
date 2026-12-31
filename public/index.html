@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c111a">
 <meta name="description" content="Race four rivals through Porto Lume. Dodge standing water, blast through the spray and take two shortcuts on a three-lap coastal street circuit.">
 <title>Breakwater • Porto Lume • High Tide</title>
-<link rel="preload" as="script" href="assets/game.7192f690071e2fcd.js" fetchpriority="high"><link rel="preload" as="image" href="assets/perf-sky.f6fff10c4c8352dc.webp"><link rel="preload" as="image" href="assets/perf-light.e440d50556dd74d7.webp"><link rel="preload" as="image" href="assets/perf-asphalt.387555e1e4b0b809.webp"><link rel="preload" as="image" href="assets/perf-normal.403ea13b3cd9567f.webp">
+<link rel="preload" as="script" href="assets/game.bc29aaf9436c7917.js" fetchpriority="high"><link rel="preload" as="image" href="assets/perf-sky.f6fff10c4c8352dc.webp"><link rel="preload" as="image" href="assets/perf-light.e440d50556dd74d7.webp"><link rel="preload" as="image" href="assets/perf-asphalt.387555e1e4b0b809.webp"><link rel="preload" as="image" href="assets/perf-normal.403ea13b3cd9567f.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1119'/%3E%3Cpath d='M8 6H14L7 26H1ZM16 6H22L15 26H9Z' fill='%23d8ff31'/%3E%3Cpath d='M24 6H30L23 26H17Z' fill='white'/%3E%3C/svg%3E">
 <style>@font-face{font-family:"Barlow";font-weight:500;font-style:normal;src:url("assets/barlow-latin-500-normal.2bb52fb4fc06f72b.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Barlow";font-weight:700;font-style:normal;src:url("assets/barlow-latin-700-normal.988f33884418f5bf.woff2") format("woff2");font-display:swap}
@@ -568,15 +568,28 @@ kbd{font:700 .784rem/1 var(--body);display:inline-flex;align-items:center;justif
 #online-status:empty{display:none}
 #online-live{margin:0 0 1rem}
 #share-room input{letter-spacing:.12em;text-align:center;font-weight:900;font-size:max(1.8rem,21px);margin-bottom:1rem}
-#duel-cars{margin:0 .4rem 1.35rem}
-#duel-cars div{display:grid;grid-template-columns:.44em 3.15em auto minmax(0,1fr) auto 3.46em;align-items:center;gap:.37rem;padding:.65rem 0;min-height:4.1rem;border-bottom:1px solid #ffffff40;font-weight:700;text-transform:uppercase;font-size:max(.87rem,12px)}
-#duel-cars div:before{content:'';width:.42em;height:1.22em;transform:skew(-12deg);background:var(--tint)}
-#duel-cars b{grid-column:4;text-align:center;font-family:var(--display);font-weight:900;font-size:max(1.46rem,17px);line-height:1;letter-spacing:.015em}
-#duel-cars em{grid-column:6;color:var(--aqua);font-style:normal;text-align:right}
-#duel-cars .arrow{width:clamp(36px,2.7rem,52px);height:clamp(38px,2.7rem,52px);border:1px solid #ffffff3b;background:#132638aa;color:var(--aqua)}
-#duel-cars .arrow:disabled{opacity:.2}
-#duel-cars #duel-rival b{grid-column:3/6}
-#duel-cars #duel-rival{min-height:max(48px,4.45rem)}
+#panel:has(#online:not([hidden]) #online-pair:not([hidden])){width:min(46rem,91vw)}
+#duel-cars{margin:0 .4rem 1.3rem;display:grid;grid-template-columns:1fr 1fr;gap:.78rem}
+#duel-cars div{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;grid-template-rows:auto auto auto auto;position:relative;padding:.9rem .7rem;border:1px solid #ffffff35;border-top:3px solid var(--tint);background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--tint) 22%,#162430),transparent 75%),#091322cf;font-weight:800;text-transform:uppercase;font-size:max(.87rem,12px)}
+#duel-cars span{grid-area:1/1/2/3;letter-spacing:.12em;padding-left:.2em}
+#duel-cars em{grid-area:1/2/2/4;color:var(--aqua);font-style:normal;text-align:right;padding-right:.2em}
+#duel-cars canvas{width:100%;max-height:18vh;object-fit:contain;grid-area:2/1/3/4;margin:.24rem 0;filter:drop-shadow(0 .45rem .29rem #0009)}
+#duel-cars b{grid-area:3/2/4/3;text-align:center;font:italic 900 max(1.65rem,18px)/1 var(--display);letter-spacing:.015em}
+#duel-cars small{grid-area:4/1/5/4;text-align:center;font-size:max(.82rem,11px);color:#c8d8e4;letter-spacing:.105em}
+#duel-cars .arrow{grid-area:3/1/4/2;width:clamp(36px,2.7rem,52px);height:clamp(38px,2.7rem,52px);border:1px solid #ffffff3b;background:#132638aa;color:var(--aqua)}
+#duel-cars .arrow:last-of-type{grid-column:3}
+#duel-cars .arrow:disabled{opacity:.25}
+#duel-cars .arrow:enabled:hover{background:#245166;border-color:var(--aqua)}
+#duel-cars #duel-rival b{grid-column:1/4;line-height:clamp(38px,2.7rem,52px)}
+@media(max-width:510px){
+ #duel-cars{grid-template-columns:1fr}
+ #duel-cars div{padding:.56rem}
+ #duel-cars b,#duel-cars #duel-rival b{grid-area:1/2/2/3;line-height:1.2}
+ #duel-cars canvas{grid-column:2;width:100%;height:clamp(55px,14vh,104px)}
+ #duel-cars .arrow{grid-row:2}
+ #duel-cars div{grid-template-columns:4.5rem minmax(0,1fr) 4.5rem}
+ #duel-cars .arrow:last-of-type{justify-self:end}
+}
 #game.duel #pause [data-act=again],#game.duel [data-act=ghost],#game.duel #ghost-note{display:none!important}
 #game.duel #racers .driver.remote{color:var(--aqua);font-weight:900}
 @media(orientation:portrait){
@@ -610,8 +623,27 @@ kbd{font:700 .784rem/1 var(--body);display:inline-flex;align-items:center;justif
  #online .btn,#online p,#share-room input,#duel-cars{margin-block:0}
  #join-bar,#online p,#share-room,#share-room label,#duel-cars{grid-column:1/-1}
  #online-search>[data-act=cancel-match]{grid-column:1/-1;justify-self:start}
- #duel-cars div{padding:.5rem 0}
+ #duel-cars div{padding:.42rem .6rem}
+ #duel-cars canvas{height:clamp(44px,17vh,85px);margin:0}
  #online-status{margin-top:.55rem}
+}
+
+
+/* The start gantry stays above the cars and clear of both thumb zones. */
+#duel-lights{position:absolute;left:50%;top:33%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:.055em;font-size:clamp(58px,min(16.5vh,18vw),184px);pointer-events:none;filter:drop-shadow(0 .05em .1em #0007)}
+#duel-lights>div{display:flex;gap:.078em;padding:.065em .14em;background:linear-gradient(175deg,#263844,#0b1019 70%);border:1px solid #ffffff59;box-shadow:0 .025em 0 #020712;transform:skewX(-10deg);border-radius:.04em}
+#duel-lights i{width:.225em;height:.122em;border-radius:.022em;background:#04080d;box-shadow:inset 0 .014em .025em #000,0 1px #fff2}
+#duel-lights i:first-child,#duel-lights:not([data-step="3"]) i:nth-child(2),#duel-lights[data-step="1"] i:last-child{background:linear-gradient(#ff936b,#ff331b 55%);box-shadow:0 0 .09em #ff471cad,inset 0 0 .018em #fff}
+#duel-lights[data-step="0"]>div i{background:linear-gradient(#f4ffbd,var(--lime) 74%);box-shadow:0 0 .12em #bdff26bb}
+#duel-count{font:italic 900 1em/.95 var(--display);color:var(--paper);text-shadow:.02em .032em #091328;letter-spacing:-.032em;padding:0 .14em}
+#duel-lights[data-step="0"] strong{color:var(--lime)}
+@media(prefers-reduced-motion:no-preference){
+ #duel-lights:is([data-step="3"],[data-step="1"]) strong{animation:duel-beat-a .29s ease-out}
+ #duel-lights[data-step="2"] strong{animation:duel-beat-b .29s ease-out}
+ #duel-lights[data-step="0"]{animation:duel-go .78s both}
+ @keyframes duel-beat-a{from{transform:scale(1.28);opacity:.5}}
+ @keyframes duel-beat-b{from{transform:scale(1.28);opacity:.5}}
+ @keyframes duel-go{0%{transform:translate(-50%,-50%) scale(.82)}21%{transform:translate(-50%,-50%) scale(1.075)}66%{opacity:1}100%{opacity:0;transform:translate(-50%,-55%) scale(1.25)}}
 }
 
 </style>
@@ -672,6 +704,7 @@ kbd{font:700 .784rem/1 var(--body);display:inline-flex;align-items:center;justif
     <button class="icon-btn" id="unhide" data-act="photo" title="Return to garage" aria-label="Return to garage"><i data-icon="back"></i></button>
   </section>
   <section id="hud" aria-label="Race display">
+    <div id="duel-lights" hidden><div aria-hidden="true"><i></i><i></i><i></i></div><strong id="duel-count" role="status" aria-live="assertive"></strong></div>
     <div id="status">
       <div id="position"><b id="rank">5</b><span>/ 5</span></div>
       <div id="racers"></div>
@@ -757,13 +790,13 @@ kbd{font:700 .784rem/1 var(--body);display:inline-flex;align-items:center;justif
       <div id="online-pair" hidden>
         <div id="duel-cars">
           <div id="duel-you">
-            <span>You</span>
+            <span>You</span><canvas width="540" height="240" aria-hidden="true"></canvas><small></small>
             <button class="arrow" data-act="duel-prev" aria-label="Previous available car"><i data-icon="left"></i></button>
             <b aria-live="polite"></b>
             <button class="arrow" data-act="duel-next" aria-label="Next available car"><i data-icon="right"></i></button>
             <em></em>
           </div>
-          <div id="duel-rival"><span>Rival</span><b></b><em></em></div>
+          <div id="duel-rival"><span>Rival</span><canvas width="540" height="240" aria-hidden="true"></canvas><small></small><b></b><em></em></div>
         </div>
         <button class="btn primary" data-act="ready" id="online-ready"><span>Ready to race</span><i data-icon="fast"></i></button>
         <button class="btn ghost" data-act="cancel-match"><span>Leave room</span></button>
@@ -851,7 +884,7 @@ kbd{font:700 .784rem/1 var(--body);display:inline-flex;align-items:center;justif
   </div>
 </main>
 <script id="content" type="application/json">{"art":{"sky":"assets/perf-sky.f6fff10c4c8352dc.webp","light":"assets/perf-light.e440d50556dd74d7.webp","asphalt":"assets/perf-asphalt.387555e1e4b0b809.webp","normal":"assets/perf-normal.403ea13b3cd9567f.webp","grass":"assets/perf-grass.c523640d47153ae5.webp","rock":"assets/perf-rock.4a8ae9e084eeb0c2.webp","cliff":"assets/perf-cliff.fd6f01ea9690be53.webp","concrete":"assets/perf-concrete.5585d36b1b280aba.webp","range":"assets/perf-range.f8c30aedaf77ca79.webp","trees":"assets/trees.26aba83772e3c9aa.webp","crowd":"assets/crowd.1af305c5c22385d3.webp"},"sound":{"idle":"media/perf-idle.19737eadc974e14f.mp3","Veloce":"media/perf-Veloce.41410d4b35dbb66e.mp3","Rumble":"media/perf-Rumble.768055b628b652c3.mp3","Charge":"media/perf-Charge.8bbc496f82629686.mp3","slide":"media/perf-slide.f1721348e4ef4dc4.mp3","road":"media/perf-road.3b5bbc6fe096d9d5.mp3","grit":"media/perf-grit.c2d0549d3c581801.mp3","stands":"media/perf-stands.e74bd5d9c9111713.mp3","puddle":"media/perf-puddle.9e123956fe076d23.mp3","spray":"media/perf-spray.ed5df6d27ea9e6ce.mp3","falls":"media/perf-falls.3d6688c9aab54597.mp3","Lever":"media/Lever.a1f00a68edf4574b.mp3","Braking":"media/Braking.b68a5c3885c0d1dd.mp3","Scrape":"media/Scrape.88990dba5ea9616f.mp3","Drift":"media/Drift.2c253a196bfb68cf.mp3","Announcer":"media/Announcer.f107b6c35183c612.mp3","Impacts":"media/Impacts.767a8a19f125b727.mp3","Turbo":"media/Turbo.e82ef2fa57bdd83c.mp3","Rev":"media/Rev.ba216bae2ddf8517.mp3","Slipstream":"media/Slipstream.012ad74a70ec8827.mp3","Riviera":"media/Riviera.6bae6fe128088627.mp3","Afterburn":"media/Afterburn.5f2cde0b64546df5.mp3"}}</script>
-<script src="assets/game.7192f690071e2fcd.js"></script>
+<script src="assets/game.bc29aaf9436c7917.js"></script>
 <script type="text/plain" id="licenses">Three.js
 The MIT License
 
