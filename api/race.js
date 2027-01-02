@@ -6,9 +6,9 @@ import {createHash,randomBytes} from 'node:crypto';
 import {WebSocketServer} from 'ws';
 import {Redis} from 'ioredis';
 
-const protocol=8,frameBytes=2328,ttl=36;
+const protocol=9,frameBytes=2328,ttl=36;
 const address=process.env.REDIS_URL||process.env.KV_URL;
-const namespace='bw8:'+(process.env.VERCEL_PROJECT_ID||'racing')+':'+(process.env.VERCEL_ENV||'local')+':';
+const namespace='bw9:'+(process.env.VERCEL_PROJECT_ID||'racing')+':'+(process.env.VERCEL_ENV||'local')+':';
 const seats=new Map(),holds=new Map();
 const server=createServer((req,res)=>{
   res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});
